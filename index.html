@@ -1015,6 +1015,10 @@
       align-items: stretch;
     }
 
+    .wedding-ready-packages .package-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
     .package-card {
       display: flex;
       flex-direction: column;
@@ -1082,6 +1086,74 @@
       width: 100%;
     }
 
+    .package-card > p:not(.package-price) {
+      color: var(--muted);
+      font-size: .78rem;
+      margin: 0 0 12px;
+    }
+
+    .package-conditions {
+      margin-top: 30px;
+      padding: 26px;
+      border: 1px solid var(--border);
+      background: rgba(27,26,24,.75);
+    }
+
+    .package-conditions h3 {
+      margin-bottom: 14px;
+      color: var(--sage);
+      font-size: 1.5rem;
+    }
+
+    .package-conditions ol {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 28px;
+      padding-left: 22px;
+      color: var(--muted);
+      font-size: .84rem;
+    }
+
+    #traditional-packages .package-card {
+      border-color: rgba(217,186,134,.2);
+    }
+
+    #traditional-packages .package-card.featured {
+      border-color: rgba(217,186,134,.78);
+      background: linear-gradient(160deg, rgba(184,137,82,.17), rgba(201,164,92,.08) 32%, rgba(19,19,19,.98) 72%);
+    }
+
+    #traditional-packages .package-price {
+      color: var(--gold-light);
+    }
+
+    #traditional-packages .package-category {
+      color: var(--gold-light);
+      font-size: .68rem;
+      font-weight: 600;
+      letter-spacing: .07em;
+    }
+
+    #traditional-packages .package-card-summary {
+      min-height: 3.2em;
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: .8rem;
+      line-height: 1.6;
+    }
+
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      #traditional-packages .package-card {
+        transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+      }
+
+      #traditional-packages .package-card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(217,186,134,.62);
+        box-shadow: 0 26px 56px rgba(0,0,0,.32);
+      }
+    }
+
     .wedding-builder {
       max-width: 1000px;
       margin: 0 auto;
@@ -1099,17 +1171,6 @@
 
     .wedding-ready-packages .wedding-builder-intro {
       margin-left: 0;
-    }
-
-    .wedding-ready-packages .package-card h4 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.9rem;
-      margin: 12px 0 7px;
-    }
-
-    .wedding-ready-packages .btn[aria-pressed="true"] {
-      border-color: var(--gold-light);
-      color: var(--gold-light);
     }
 
     .wedding-client-details {
@@ -1139,7 +1200,7 @@
     }
 
     .wedding-client-details h3::before,
-    .wedding-builder-section h3::before {
+    .wedding-builder-section h3[data-step]::before {
       content: attr(data-step);
       display: inline-grid;
       width: 34px;
@@ -1831,6 +1892,10 @@
         grid-template-columns: repeat(2, 1fr);
       }
 
+      .wedding-ready-packages .package-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
       .film-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
@@ -1938,6 +2003,11 @@
       }
 
       .package-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .wedding-ready-packages .package-grid,
+      .package-conditions ol {
         grid-template-columns: 1fr;
       }
 
@@ -2137,6 +2207,7 @@
             aria-controls="packagesMenu">Packages ▾</button>
           <ul class="dropdown-menu" id="packagesMenu">
             <li><a href="#wedding-packages">Wedding Packages</a></li>
+            <li><a href="#traditional-packages">Traditional Ceremony Packages</a></li>
             <li><a href="#graduation-packages">Graduation Packages</a></li>
             <li><a href="#rules">Rules &amp; Regulations</a></li>
           </ul>
@@ -2432,7 +2503,7 @@
             <div class="service-icon" aria-hidden="true">◷</div>
             <h3>Full-Day Coverage</h3>
             <p>Comprehensive coverage planned around your wedding timeline, from preparations through the celebrations.</p>
-            <ul><li>Your timeline planned with you</li><li>Up to 9 hours per booking day</li></ul>
+            <ul><li>Your timeline planned with you</li><li>9 or 12 hours of coverage, depending on your package</li></ul>
             <a class="service-link" href="#wedding-packages">Choose your coverage →</a>
           </article>
         </div>
@@ -2458,110 +2529,109 @@
     <section class="section package-section" id="wedding-packages">
       <div class="container">
         <div class="section-heading">
-          <p class="eyebrow">Celebrate Your Love</p>
-          <h2>Build Your Wedding <span class="gold">Package</span></h2>
+          <p class="eyebrow">Wedding Packages 2026/2027</p>
+          <h2>Your moments. Our passion. <span class="gold">Memories forever.</span></h2>
           <p class="section-intro">
-            Start with a ready-made package or choose your own services. Add any
-            keepsakes, enter your name and request your quote on WhatsApp. Our
-            team will confirm your quote and availability. No payment is taken on this page.
+            Professional wedding photography and videography for White Weddings
+            and Traditional Weddings. Choose a package below or build a custom
+            quote with individual services.
           </p>
         </div>
 
-        <form class="wedding-builder" id="weddingPackageBuilder">
-          <div class="wedding-ready-packages" aria-labelledby="wedding-ready-packages-title">
-            <h3 id="wedding-ready-packages-title">Ready-made packages</h3>
-            <p class="wedding-builder-intro">Choose a package and we'll select its services below. You can still customise them. Choosing another package replaces your service selections but keeps your extras and details.</p>
+        <div class="wedding-ready-packages" aria-labelledby="wedding-ready-packages-title">
+          <h3 id="wedding-ready-packages-title">Wedding Packages</h3>
             <div class="package-grid">
               <article class="package-card">
-                <span class="package-label">Package 01</span>
-                <h4>Essential</h4>
+                <span class="package-label">Package 1</span>
+                <h3>Silver</h3>
+                <p class="package-price">R8,500<small>9 hours of coverage</small></p>
+                <p>White or Traditional Wedding · 1 day</p>
                 <ul>
-                  <li>Traditional Event Video</li>
-                  <li>Photography</li>
+                  <li>Full wedding video coverage and editing</li>
+                  <li>Wedding highlight video</li>
+                  <li>Drone coverage (one day)</li>
                 </ul>
-                <button class="btn btn-outline" type="button" data-wedding-package="full-video digital-pictures" aria-pressed="false">Choose Essential</button>
+                <a class="btn btn-outline" href="https://wa.me/27711970286?text=Hello%20Mshibe%20Wedding%20Films%2C%20I%27m%20interested%20in%20the%20Silver%20Wedding%20Package%20(R8%2C500).%20Please%20confirm%20availability%20and%20details." target="_blank" rel="noopener noreferrer">Enquire About Silver</a>
               </article>
               <article class="package-card featured">
-                <span class="package-label">Package 02</span>
-                <h4>Highlights</h4>
+                <span class="package-label">Package 2</span>
+                <h3>Gold</h3>
+                <p class="package-price">R12,000<small>9 hours of coverage</small></p>
+                <p>White or Traditional Wedding · 1 day</p>
                 <ul>
-                  <li>Traditional Event Video</li>
-                  <li>Photography</li>
-                  <li>Highlight Video</li>
+                  <li>Full wedding video coverage and editing</li>
+                  <li>Wedding highlight video</li>
+                  <li>Digital wedding photographs</li>
+                  <li>Drone coverage (one day)</li>
                 </ul>
-                <button class="btn btn-outline" type="button" data-wedding-package="full-video digital-pictures highlight-video" aria-pressed="false">Choose Highlights</button>
+                <a class="btn btn-gold" href="https://wa.me/27711970286?text=Hello%20Mshibe%20Wedding%20Films%2C%20I%27m%20interested%20in%20the%20Gold%20Wedding%20Package%20(R12%2C000).%20Please%20confirm%20availability%20and%20details." target="_blank" rel="noopener noreferrer">Enquire About Gold</a>
               </article>
               <article class="package-card">
-                <span class="package-label">Package 03</span>
-                <h4>Complete</h4>
+                <span class="package-label">Package 3</span>
+                <h3>Platinum</h3>
+                <p class="package-price">R15,000<small>9 hours of coverage</small></p>
+                <p>White or Traditional Wedding · 1 day</p>
                 <ul>
-                  <li>Traditional Event Video</li>
-                  <li>Photography</li>
-                  <li>Highlight Video</li>
-                  <li>Drone Coverage (one day, subject to permissions and conditions)</li>
+                  <li>Full wedding video coverage and editing</li>
+                  <li>Wedding highlight video</li>
+                  <li>Digital wedding photographs</li>
+                  <li>Drone coverage (one day)</li>
+                  <li>1 A3 wedding photobook</li>
+                  <li>1 A3 wedding canvas</li>
                 </ul>
-                <button class="btn btn-outline" type="button" data-wedding-package="full-video digital-pictures highlight-video drone-coverage" aria-pressed="false">Choose Complete</button>
+                <a class="btn btn-outline" href="https://wa.me/27711970286?text=Hello%20Mshibe%20Wedding%20Films%2C%20I%27m%20interested%20in%20the%20Platinum%20Wedding%20Package%20(R15%2C000).%20Please%20confirm%20availability%20and%20details." target="_blank" rel="noopener noreferrer">Enquire About Platinum</a>
               </article>
-            </div>
-            <div class="package-grid" style="margin-top:22px">
+              <article class="package-card featured">
+                <span class="package-label">Package 4 · Premium</span>
+                <h3>Diamond</h3>
+                <p class="package-price">R20,000<small>12 hours of coverage</small></p>
+                <p>White &amp; Traditional Wedding · 1 day</p>
+                <ul>
+                  <li>Full wedding video coverage and editing</li>
+                  <li>Wedding highlight video</li>
+                  <li>Digital wedding photographs</li>
+                  <li>Drone coverage (one day)</li>
+                  <li>2 A3 wedding photobooks</li>
+                  <li>2 A3 wedding canvas prints</li>
+                  <li>Professional videographer</li>
+                  <li>Professional photographer</li>
+                </ul>
+                <a class="btn btn-gold" href="https://wa.me/27711970286?text=Hello%20Mshibe%20Wedding%20Films%2C%20I%27m%20interested%20in%20the%20Diamond%20Wedding%20Package%20(R20%2C000).%20Please%20confirm%20availability%20and%20details." target="_blank" rel="noopener noreferrer">Enquire About Diamond</a>
+              </article>
               <article class="package-card">
-                <span class="package-label">Package 04</span>
-                <h4>White Wedding Essential</h4>
+                <span class="package-label">Package 5</span>
+                <h3>Photography Only</h3>
+                <p class="package-price">R5,000<small>9 hours of coverage</small></p>
+                <p>White or Traditional Wedding · 1 day</p>
                 <ul>
-                  <li>White Wedding Video</li>
-                  <li>Photography</li>
+                  <li>Professional wedding photographer</li>
+                  <li>Digital wedding photographs</li>
+                  <li>Couple portraits</li>
+                  <li>Family and group photographs</li>
+                  <li>Professionally edited pictures</li>
                 </ul>
-                <button class="btn btn-outline" type="button" data-wedding-package="white-wedding-video digital-pictures" aria-pressed="false">Choose White Wedding Essential</button>
-              </article>
-              <article class="package-card featured">
-                <span class="package-label">Package 05</span>
-                <h4>White Wedding Highlights</h4>
-                <ul>
-                  <li>White Wedding Video</li>
-                  <li>Photography</li>
-                  <li>Highlight Video</li>
-                </ul>
-                <button class="btn btn-outline" type="button" data-wedding-package="white-wedding-video digital-pictures highlight-video" aria-pressed="false">Choose White Wedding Highlights</button>
-              </article>
-              <article class="package-card">
-                <span class="package-label">Package 06</span>
-                <h4>White Wedding Complete</h4>
-                <ul>
-                  <li>White Wedding Video</li>
-                  <li>Photography</li>
-                  <li>Highlight Video</li>
-                  <li>Drone Coverage (one day, subject to permissions and conditions)</li>
-                </ul>
-                <button class="btn btn-outline" type="button" data-wedding-package="white-wedding-video digital-pictures highlight-video drone-coverage" aria-pressed="false">Choose White Wedding Complete</button>
+                <a class="btn btn-outline" href="https://wa.me/27711970286?text=Hello%20Mshibe%20Wedding%20Films%2C%20I%27m%20interested%20in%20the%20Photography%20Only%20Wedding%20Package%20(R5%2C000).%20Please%20confirm%20availability%20and%20details." target="_blank" rel="noopener noreferrer">Enquire About Photography Only</a>
               </article>
             </div>
-            <div class="package-grid" style="margin-top:22px;grid-template-columns:minmax(0,1fr)">
-              <article class="package-card featured">
-                <span class="package-label">Package 07</span>
-                <h4>Traditional + White Wedding Complete</h4>
-                <p>Two days of coverage: Package 03 plus Package 06.</p>
-                <ul>
-                  <li>Day 1 – Traditional Wedding: Traditional Event Video, Photography, Highlight Video and Drone Coverage</li>
-                  <li>Day 2 – White Wedding: White Wedding Video, Photography, Highlight Video and Drone Coverage</li>
-                </ul>
-                <button class="btn btn-outline" type="button" data-wedding-package="full-video white-wedding-video digital-pictures highlight-video drone-coverage second-day-coverage" aria-pressed="false">Choose Traditional + White Wedding Complete</button>
-              </article>
-            </div>
-            <div class="package-grid" style="margin-top:22px;grid-template-columns:minmax(0,1fr)" id="blackFridayPackage">
-              <article class="package-card featured">
-                <span class="package-label">Black Friday Special · Until 30 November 2026</span>
-                <h4>Black Friday Package</h4>
-                <ul>
-                  <li>Traditional Event Video</li>
-                  <li>Photography</li>
-                  <li>Highlight Video</li>
-                  <li>Drone Coverage (one day, subject to permissions and conditions)</li>
-                </ul>
-                <p class="package-price">R9 000</p>
-                <button class="btn btn-gold" type="button" data-wedding-package="full-video digital-pictures highlight-video drone-coverage" data-package-price="9000" aria-pressed="false">Choose Black Friday Package</button>
-              </article>
-            </div>
-            <p class="wedding-quote-status" id="weddingPackageSelectionStatus" role="status" aria-live="polite"></p>
+          <div class="package-conditions">
+            <h3>Booking Conditions</h3>
+            <ol>
+              <li>Packages 1, 2, 3 and 5 cover either a White Wedding or a Traditional Wedding.</li>
+              <li>Package 4 covers both White and Traditional Weddings on the same day.</li>
+              <li>Packages 1–3 and 5 include 9 hours of coverage.</li>
+              <li>Package 4 includes 12 hours of coverage.</li>
+              <li>Additional hours are charged at R1,500 per hour.</li>
+              <li>Transportation costs are excluded where applicable.</li>
+              <li>Drone coverage is per day and subject to weather conditions and permissions.</li>
+              <li>All bookings are subject to availability.</li>
+            </ol>
+          </div>
+        </div>
+
+        <form class="wedding-builder" id="weddingPackageBuilder">
+          <div class="wedding-builder-section">
+            <h3>Create Your Own Wedding Package</h3>
+            <p class="wedding-builder-intro">Choose the services and keepsakes that matter most to you. We’ll prepare a custom quotation for you to review and send via WhatsApp. No payment is taken on this page.</p>
           </div>
           <div class="wedding-builder-section" aria-labelledby="wedding-services-title">
             <h3 id="wedding-services-title" data-step="01">Choose Your Services</h3>
@@ -2859,6 +2929,78 @@
       </div>
     </section>
 
+    <section class="section package-section" id="traditional-packages" aria-labelledby="traditional-packages-title">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Traditional Ceremony Packages 2026/2027</p>
+          <h2 id="traditional-packages-title">Traditional Ceremony <span class="gold">Packages</span></h2>
+          <p class="section-intro">
+            UMEMULO · UMEMBESO · UMKHEHLO<br>
+            Celebrate your culture. Preserve your traditions. Capture every special moment.
+          </p>
+        </div>
+
+        <div class="package-grid">
+          <article class="package-card">
+            <span class="package-label">Package 1</span>
+            <h3>Silver</h3>
+            <p class="package-price">R5,000<small>1 day · 9 hours of coverage</small></p>
+            <p class="package-category">UMEMULO · UMEMBESO · UMKHEHLO</p>
+            <p class="package-card-summary">Essential video and photography coverage for one traditional celebration.</p>
+            <ul>
+              <li>Full event video coverage and editing</li>
+              <li>Highlight video</li>
+              <li>Digital event photographs</li>
+            </ul>
+            <a class="btn btn-outline" href="https://wa.me/27711970286?text=Hello%20Mshibe%20Wedding%20Films%2C%20I%27m%20interested%20in%20the%20Silver%20Traditional%20Ceremony%20Package%20(R5%2C000).%20Please%20confirm%20availability%20and%20details." target="_blank" rel="noopener noreferrer">Enquire About Silver</a>
+          </article>
+          <article class="package-card featured">
+            <span class="package-label">Package 2</span>
+            <h3>Gold</h3>
+            <p class="package-price">R10,000<small>1 day · 9 hours of coverage</small></p>
+            <p class="package-category">UMEMULO · UMEMBESO · UMKHEHLO</p>
+            <p class="package-card-summary">A complete photo and film package, with one day of drone coverage.</p>
+            <ul>
+              <li>Full event video coverage and editing</li>
+              <li>Highlight video</li>
+              <li>Digital event photographs</li>
+              <li>Drone coverage (one day)</li>
+            </ul>
+            <a class="btn btn-gold" href="https://wa.me/27711970286?text=Hello%20Mshibe%20Wedding%20Films%2C%20I%27m%20interested%20in%20the%20Gold%20Traditional%20Ceremony%20Package%20(R10%2C000).%20Please%20confirm%20availability%20and%20details." target="_blank" rel="noopener noreferrer">Enquire About Gold</a>
+          </article>
+          <article class="package-card">
+            <span class="package-label">Package 3</span>
+            <h3>Platinum</h3>
+            <p class="package-price">R13,500<small>1 day · 9 hours of coverage</small></p>
+            <p class="package-category">UMEMULO · UMEMBESO · UMKHEHLO</p>
+            <p class="package-card-summary">A complete package with printed keepsakes to cherish for years.</p>
+            <ul>
+              <li>Full event video coverage and editing</li>
+              <li>Highlight video</li>
+              <li>Digital event photographs</li>
+              <li>Drone coverage (one day)</li>
+              <li>A4 photobook</li>
+              <li>A4 canvas print</li>
+            </ul>
+            <a class="btn btn-outline" href="https://wa.me/27711970286?text=Hello%20Mshibe%20Wedding%20Films%2C%20I%27m%20interested%20in%20the%20Platinum%20Traditional%20Ceremony%20Package%20(R13%2C500).%20Please%20confirm%20availability%20and%20details." target="_blank" rel="noopener noreferrer">Enquire About Platinum</a>
+          </article>
+        </div>
+
+        <div class="package-conditions">
+          <h3>Booking Conditions</h3>
+          <ol>
+            <li>All packages cover one traditional ceremony per day.</li>
+            <li>Standard coverage is 9 hours.</li>
+            <li>Additional hours are charged at R1,500 per hour.</li>
+            <li>Transportation costs are excluded where applicable.</li>
+            <li>Drone coverage is subject to weather conditions and required permissions.</li>
+            <li>Custom packages are available upon request.</li>
+            <li>All bookings are subject to availability.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
     <section class="referral-section" aria-labelledby="referral-title">
       <div class="container">
         <div class="referral-card">
@@ -3013,22 +3155,21 @@
 
           <article class="rule">
             <h3>4. Service Duration</h3>
-            <p>Mshibe Wedding Films provides a maximum of <strong>9 hours of
-              service per booking day</strong>, commencing at the agreed-upon
-              start time. Any additional hours required beyond the allocated
-              service period will be charged at <strong>R1,500 per
-              hour</strong>. Clients are encouraged to confirm their event
-              schedule in advance to ensure that all important moments are
-              captured within the agreed service duration.</p>
+            <p>Packages 1–3 and 5 include <strong>9 hours of coverage</strong>
+              and Package 4 includes <strong>12 hours of coverage</strong>,
+              commencing at the agreed-upon start time. Additional hours are
+              charged at <strong>R1,500 per hour</strong>. Please confirm your
+              event schedule in advance so we can plan the coverage.</p>
           </article>
 
           <article class="rule">
             <h3>5. Drone Coverage</h3>
-            <p>Drone coverage is R1,500 per day as an additional service,
-              unless a written package quotation states otherwise. Flights
-              depend on weather, venue restrictions, airspace permissions,
-              legal requirements and safe operating conditions. A flight
-              cannot be guaranteed where conditions are unsafe or prohibited.</p>
+            <p>One day of drone coverage is included in Wedding Packages 1–4.
+              Any additional drone coverage is R1,500 per day unless a written
+              quotation states otherwise. Flights depend on weather, venue
+              restrictions, airspace permissions, legal requirements and safe
+              operating conditions, and cannot be guaranteed when conditions
+              are unsafe or prohibited.</p>
           </article>
 
           <article class="rule">
@@ -3436,21 +3577,12 @@
       a2: { label: 'A2 Framed Photo', price: 700 },
       a1: { label: 'A1 Framed Photo', price: 900 }
     };
-    const weddingAdditionalHourPrice = 1000;
+    const weddingAdditionalHourPrice = 1500;
 
     if (weddingPackageBuilder) {
       const weddingServiceInputs = [
         ...weddingPackageBuilder.querySelectorAll('input[name="weddingService"]')
       ];
-      const blackFridayCard = document.getElementById('blackFridayPackage');
-      if (new Date() > new Date(2026, 10, 30, 23, 59, 59)) blackFridayCard.remove();
-      let blackFridayActive = false;
-      const blackFridayIds = ['full-video', 'digital-pictures', 'highlight-video', 'drone-coverage'];
-      const blackFridayPrice = 9000;
-      const weddingPackageButtons = [
-        ...weddingPackageBuilder.querySelectorAll('[data-wedding-package]')
-      ];
-      const weddingPackageSelectionStatus = document.getElementById('weddingPackageSelectionStatus');
       const weddingPhotobookInputs = [
         ...weddingPackageBuilder.querySelectorAll('input[name="weddingPhotobook"]')
       ];
@@ -3505,14 +3637,6 @@
           .map(input => weddingServices[input.value])
           .filter(Boolean);
         const selectedServiceIds = weddingServiceInputs.filter(input => input.checked).map(input => input.value);
-        if (!blackFridayIds.every(id => selectedServiceIds.includes(id))) blackFridayActive = false;
-        weddingPackageButtons.forEach(button => {
-          const packageServiceIds = button.dataset.weddingPackage.split(' ');
-          const matches = selectedServiceIds.length === packageServiceIds.length &&
-            packageServiceIds.every(id => selectedServiceIds.includes(id)) &&
-            Boolean(button.dataset.packagePrice) === blackFridayActive;
-          button.setAttribute('aria-pressed', String(matches));
-        });
         const selectedPhotobookInput = weddingPhotobookInputs.find(input => input.checked);
         const selectedPhotobook = selectedPhotobookInput
           ? weddingPhotobooks[selectedPhotobookInput.value]
@@ -3530,7 +3654,6 @@
           Boolean(selectedFramedPhoto) ||
           (validHours && hours > 0);
         const selectedItems = [
-          ...(blackFridayActive ? ['Black Friday Package'] : []),
           ...selectedServices.map(service => service.label),
           ...(selectedPhotobook ? [selectedPhotobook.label] : []),
           ...(selectedCanvas ? [selectedCanvas.label] : []),
@@ -3587,10 +3710,7 @@
           (selectedCanvas ? selectedCanvas.price : 0) +
           (selectedFramedPhoto ? selectedFramedPhoto.price : 0) +
           (hours + day2Hours) * weddingAdditionalHourPrice +
-          (selectedServices.length * serviceMarkup) -
-          (blackFridayActive
-            ? blackFridayIds.reduce((sum, id) => sum + weddingServices[id].price + serviceMarkup, 0) - blackFridayPrice
-            : 0);
+          (selectedServices.length * serviceMarkup);
         if (!Number.isSafeInteger(total)) {
           weddingAdditionalHours.setAttribute('aria-invalid', 'true');
           weddingHoursError.textContent = 'The quotation total is too large to calculate.';
@@ -3633,7 +3753,7 @@
           framedPhotoId: selectedFramedPhotoInput && selectedFramedPhotoInput.value
             ? selectedFramedPhotoInput.value
             : '',
-          services: [...(blackFridayActive ? ['Black Friday Package'] : []), ...selectedServices.map(service => service.label)],
+          services: selectedServices.map(service => service.label),
           photobook: selectedPhotobook ? selectedPhotobook.label : '',
           canvas: selectedCanvas ? selectedCanvas.label : '',
           framedPhoto: selectedFramedPhoto ? selectedFramedPhoto.label : '',
@@ -3846,22 +3966,6 @@
         weddingQuoteStatus.textContent = `Your quotation (${fileName}) has been downloaded.`;
       }
 
-      weddingPackageButtons.forEach(button => {
-        button.addEventListener('click', () => {
-          const packageServiceIds = button.dataset.weddingPackage.split(' ');
-          blackFridayActive = Boolean(button.dataset.packagePrice);
-          weddingServiceInputs.forEach(input => {
-            input.checked = packageServiceIds.includes(input.value);
-          });
-          updateWeddingPackageQuote();
-          weddingPackageSelectionStatus.textContent = `${button.textContent.replace('Choose ', '')} services selected below. You can customise them before requesting your quote.`;
-        });
-      });
-      weddingServiceInputs.forEach(input => {
-        input.addEventListener('change', () => {
-          weddingPackageSelectionStatus.textContent = '';
-        });
-      });
       [...weddingServiceInputs, ...weddingPhotobookInputs, ...weddingCanvasInputs,
         ...weddingFramedPhotoInputs].forEach(input => {
         input.addEventListener('change', updateWeddingPackageQuote);
